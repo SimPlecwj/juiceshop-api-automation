@@ -1,0 +1,278 @@
+{
+  "info": {
+    "_postman_id": "bfe29459-026c-42ec-a94e-990cead9623a",
+    "name": "Juice Shop API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45911487",
+    "_collection_link": "https://go.postman.co/collection/45911487-bfe29459-026c-42ec-a94e-990cead9623a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "全部商品 api/Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"Business status is success\", function(){\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json.status).to.eql(\"success\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0YWRtaW4wMSIsImNyZWF0ZWQiOjE3ODI5MDYwNTYsImV4cCI6MTc4MzUxMDg1NjM5MX0.vdOiZdHwrcd-aC-zsDHIsfE9eWwlw5ebjDgI-JI9gVU",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/Products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "Products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "单一商品 api/Products/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Single product id is 1\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json.data.id).to.eql(1);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/Products/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "Products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "不存在商品 api/Products/99999",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Non-existent product returns 404\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/Products/99999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "Products",
+            "99999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "单一注册用户 api/Users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Register user returns 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Register response status is success\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json.status).to.eql(\"success\");\r",
+              "    pm.expect(json.data.role).to.eql(\"customer\");\r",
+              "});\r",
+              "\r",
+              "const json = pm.response.json();\r",
+              "pm.collectionVariables.set(\"userId\", json.data.id);\r",
+              "console.log(\"提取到的 userId =\", json.data.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0YWRtaW4wMSIsImNyZWF0ZWQiOjE3ODI5MDYwNTYsImV4cCI6MTc4MzUxMDg1NjM5MX0.vdOiZdHwrcd-aC-zsDHIsfE9eWwlw5ebjDgI-JI9gVU",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"api_test_{{$guid}}@example.com\",\r\n  \"password\": \"Passw0rd!\",\r\n  \"passwordRepeat\": \"Passw0rd!\",\r\n  \"securityQuestionId\": 1,\r\n  \"securityAnswer\": \"test\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/Users",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "Users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "安全问题 api/SecurityAnswers/",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Security answer returns 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Answer belongs to new user\", function () {\r",
+              "    const json = pm.response.json();\r",
+              "    pm.expect(json.data.UserId).to.eql(Number(pm.collectionVariables.get(\"userId\")));\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"UserId\": {{userId}},\r\n  \"SecurityQuestionId\": 1,\r\n  \"answer\": \"test\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/SecurityAnswers/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "SecurityAnswers",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "userId",
+      "value": ""
+    }
+  ]
+}

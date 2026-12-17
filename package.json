@@ -1,0 +1,14 @@
+{
+  "name": "juiceshop-api-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juice Shop API automation tests powered by Postman + Newman",
+  "scripts": {
+    "test": "newman run \"collection/juice-shop-api.postman_collection.json\" -e \"environment/juice-shop-local.postman_environment.json\" --env-var \"base_url=http://localhost:3000\"",
+    "test:report": "newman run \"collection/juice-shop-api.postman_collection.json\" -e \"environment/juice-shop-local.postman_environment.json\" --env-var \"base_url=http://localhost:3000\" -r htmlextra --reporter-htmlextra-export \"reports/report.html\" --reporter-htmlextra-title \"Juice Shop API Test Report\""
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}
